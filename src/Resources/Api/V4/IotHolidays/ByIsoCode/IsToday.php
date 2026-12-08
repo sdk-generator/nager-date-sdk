@@ -62,7 +62,7 @@ final class IsToday extends \NagerDateSDK\Client
     public function getByOffset(\NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset $identifier): mixed
     {
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_OFFSET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_OFFSET), path: $identifier);
         return $result;
     }
 }

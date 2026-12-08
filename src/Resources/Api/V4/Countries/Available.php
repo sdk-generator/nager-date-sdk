@@ -21,7 +21,7 @@ final class Available extends \NagerDateSDK\Client
     public function get(): \NagerDateSDK\Collections\Api\V4\Countries\Available\Get\CountriesAvailableCollection
     {
         /** @var \NagerDateSDK\Collections\Api\V4\Countries\Available\Get\CountriesAvailableCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

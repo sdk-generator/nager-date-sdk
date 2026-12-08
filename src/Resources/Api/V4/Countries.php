@@ -30,7 +30,7 @@ final class Countries extends \NagerDateSDK\Client
     public function getByCountryCode(string $countryCode): \NagerDateSDK\DTOs\Country\InfoWithBordersDto
     {
         /** @var \NagerDateSDK\DTOs\Country\InfoWithBordersDto $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_COUNTRY_CODE), path: ['countryCode' => $countryCode]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_COUNTRY_CODE), path: ['countryCode' => $countryCode]);
         return $result;
     }
 }
