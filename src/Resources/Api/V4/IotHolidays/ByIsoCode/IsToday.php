@@ -22,16 +22,6 @@ final class IsToday extends \NagerDateSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseTypes' => [
-            200 => [
-                'type' => 'mixed',
-                'schemaNullable' => false,
-            ],
-            204 => [
-                'type' => null,
-                'schemaNullable' => false,
-            ],
-        ],
         'validation' => [
             'isoCode' => [
                 'minLength' => 2,
@@ -59,10 +49,9 @@ final class IsToday extends \NagerDateSDK\Client
      * fi
      * ```
      */
-    public function getByOffset(\NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset $identifier): mixed
+    public function getByOffset(\NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset $identifier): void
     {
-        /** @var mixed $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_OFFSET), path: $identifier);
-        return $result;
+        $this->executeInputs(self::operation(self::GET_BY_OFFSET), path: $identifier);
+        return;
     }
 }

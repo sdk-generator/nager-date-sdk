@@ -232,16 +232,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Today is a public holiday",
-            "content": {
-              "application/json": {}
-            }
+            "description": "Today is a public holiday. The response has no body."
           },
           "204": {
-            "description": "Today is not a public holiday",
-            "content": {
-              "application/json": {}
-            }
+            "description": "Today is not a public holiday. The response has no body."
           },
           "400": {
             "description": "The request was invalid. See the validation details for more information.",
