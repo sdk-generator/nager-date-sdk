@@ -42,7 +42,7 @@ final class Next extends \NagerDateSDK\Client
     public function get(string $countryCode): ?\NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection
     {
         /** @var ?\NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['countryCode' => $countryCode]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['countryCode' => $countryCode]);
         return $result;
     }
 }

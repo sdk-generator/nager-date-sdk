@@ -42,7 +42,7 @@ final class ByCountryCode extends \NagerDateSDK\Client
     public function getByYear(\NagerDateSDK\PathParams\Api\V4\Holidays\ByCountryCode\ByYear $identifier): \NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection
     {
         /** @var \NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_YEAR), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_YEAR), path: $identifier);
         return $result;
     }
 }

@@ -83,7 +83,7 @@ try {
 - Only the Community API V4 is covered; the deprecated V3 and the Pro API (API key) are not.
 - Holiday data is informational: check it against official sources when it matters.
 - The public service has its own terms of use: https://date.nager.at/Legal/TermsOfService
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation
