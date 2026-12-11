@@ -12,7 +12,7 @@ final class Next extends \NagerDateSDK\NagerDateAPISDK
      *
      * The list includes only future holidays relative to the current date and is useful for forecasting, event planning, and applications that provide forward-looking holiday insights.
      */
-    public static function get(string $countryCode): ?\NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection
+    public static function get(string $countryCode): ?\NagerDateSDK\Collections\PublicHolidayV4DtoArray
     {
         return self::client()->resource(\NagerDateSDK\Resources\Api\V4\Holidays\ByCountryCode\Next::class)->get($countryCode);
     }

@@ -9,7 +9,7 @@ final class Available extends \NagerDateSDK\Client
     private const array GET = [
         'method' => 'GET',
         'path' => '/api/v4/Countries/Available',
-        'responseType' => '\\NagerDateSDK\\Collections\\Api\\V4\\Countries\\Available\\Get\\CountriesAvailableCollection',
+        'responseType' => '\\NagerDateSDK\\Collections\\Country\\V4DtoArray',
     ];
 
     /**
@@ -18,9 +18,9 @@ final class Available extends \NagerDateSDK\Client
      * This endpoint returns all countries for which public-holiday data is available.
      * Each entry includes the country's name and ISO code.
      */
-    public function get(): \NagerDateSDK\Collections\Api\V4\Countries\Available\Get\CountriesAvailableCollection
+    public function get(): \NagerDateSDK\Collections\Country\V4DtoArray
     {
-        /** @var \NagerDateSDK\Collections\Api\V4\Countries\Available\Get\CountriesAvailableCollection $result */
+        /** @var \NagerDateSDK\Collections\Country\V4DtoArray $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }

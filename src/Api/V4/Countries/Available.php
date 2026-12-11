@@ -13,7 +13,7 @@ final class Available extends \NagerDateSDK\NagerDateAPISDK
      * This endpoint returns all countries for which public-holiday data is available.
      * Each entry includes the country's name and ISO code.
      */
-    public static function get(): \NagerDateSDK\Collections\Api\V4\Countries\Available\Get\CountriesAvailableCollection
+    public static function get(): \NagerDateSDK\Collections\Country\V4DtoArray
     {
         return self::client()->resource(\NagerDateSDK\Resources\Api\V4\Countries\Available::class)->get();
     }

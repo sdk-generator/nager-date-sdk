@@ -9,10 +9,6 @@ final class ByCountryCode extends \NagerDateSDK\Client
     private const array GET_BY_YEAR = [
         'method' => 'GET',
         'path' => '/api/v4/Holidays/{countryCode}/{year}',
-        'errors' => [
-            400 => '\\NagerDateSDK\\DTOs\\ProblemDetails',
-            404 => '\\NagerDateSDK\\DTOs\\ProblemDetails',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\NagerDateSDK\\DTOs\\ProblemDetails',
@@ -23,7 +19,7 @@ final class ByCountryCode extends \NagerDateSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\NagerDateSDK\\Collections\\Api\\V4\\Holidays\\ByCountryCode\\Next\\Get\\ByCountryCodeNextCollection',
+        'responseType' => '\\NagerDateSDK\\Collections\\PublicHolidayV4DtoArray',
         'validation' => [
             'year' => [
                 'format' => 'int32',
@@ -39,9 +35,9 @@ final class ByCountryCode extends \NagerDateSDK\Client
      * about whether the holiday applies nationally or only in specific subdivisions, and the
      * associated holiday type classifications.
      */
-    public function getByYear(\NagerDateSDK\PathParams\Api\V4\Holidays\ByCountryCode\ByYear $identifier): \NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection
+    public function getByYear(\NagerDateSDK\PathParams\Api\V4\Holidays\ByCountryCode\ByYear $identifier): \NagerDateSDK\Collections\PublicHolidayV4DtoArray
     {
-        /** @var \NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection $result */
+        /** @var \NagerDateSDK\Collections\PublicHolidayV4DtoArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_YEAR), path: $identifier);
         return $result;
     }

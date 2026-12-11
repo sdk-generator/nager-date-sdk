@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday;
 
-final class ByOffset extends \SDKGenerator\Runtime\DTO
+final class ByOffset extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'isoCode',
         'offset',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'isoCode' => 'isoCode',
-            'offset' => 'offset',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -41,5 +33,12 @@ final class ByOffset extends \SDKGenerator\Runtime\DTO
             $this->assigning('offset', $value);
             $this->offset = $value;
         }
+    }
+
+    public function __construct(string $isoCode, int $offset)
+    {
+        $this->isoCode = $isoCode;
+        $this->offset = $offset;
+        $this->validateLevel('request');
     }
 }

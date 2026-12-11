@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace NagerDateSDK\Enums;
 
-enum HolidayTypes: string
+/**
+ * Used by:
+ * - HolidayTypes
+ */
+enum HolidayTypesEnum: string
 {
     case Authorities = 'Authorities';
     case Bank = 'Bank';

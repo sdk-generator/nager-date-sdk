@@ -12,9 +12,7 @@ use NagerDateSDK\PathParams\Api\V4\Holidays\ByCountryCode\ByYear;
 $configuration = new Configuration();
 NagerDateAPISDK::configure($configuration);
 
-$year = new ByYear();
-$year->countryCode = 'ES';
-$year->year = 2026;
+$year = new ByYear(countryCode: 'ES', year: 2026);
 
 foreach (ByCountryCode::getByYear($year) as $holiday) {
     echo $holiday->date, ' ', $holiday->name, "\n";

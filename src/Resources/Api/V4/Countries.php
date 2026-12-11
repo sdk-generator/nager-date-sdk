@@ -9,9 +9,6 @@ final class Countries extends \NagerDateSDK\Client
     private const array GET_BY_COUNTRY_CODE = [
         'method' => 'GET',
         'path' => '/api/v4/Countries/{countryCode}',
-        'errors' => [
-            404 => '\\NagerDateSDK\\DTOs\\ProblemDetails',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\NagerDateSDK\\DTOs\\ProblemDetails',

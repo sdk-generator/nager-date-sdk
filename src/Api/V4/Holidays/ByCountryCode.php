@@ -15,7 +15,7 @@ final class ByCountryCode extends \NagerDateSDK\NagerDateAPISDK
      * about whether the holiday applies nationally or only in specific subdivisions, and the
      * associated holiday type classifications.
      */
-    public static function getByYear(\NagerDateSDK\PathParams\Api\V4\Holidays\ByCountryCode\ByYear $identifier): \NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection
+    public static function getByYear(\NagerDateSDK\PathParams\Api\V4\Holidays\ByCountryCode\ByYear $identifier): \NagerDateSDK\Collections\PublicHolidayV4DtoArray
     {
         return self::client()->resource(\NagerDateSDK\Resources\Api\V4\Holidays\ByCountryCode::class)->getByYear($identifier);
     }

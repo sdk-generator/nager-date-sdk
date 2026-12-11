@@ -22,8 +22,8 @@ final class IsToday extends \NagerDateSDK\NagerDateAPISDK
      * fi
      * ```
      */
-    public static function getByOffset(\NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset $identifier): mixed
+    public static function getByOffset(\NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset $identifier): void
     {
-        return self::client()->resource(\NagerDateSDK\Resources\Api\V4\IotHolidays\ByIsoCode\IsToday::class)->getByOffset($identifier);
+        self::client()->resource(\NagerDateSDK\Resources\Api\V4\IotHolidays\ByIsoCode\IsToday::class)->getByOffset($identifier);
     }
 }
