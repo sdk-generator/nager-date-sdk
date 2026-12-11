@@ -13,9 +13,6 @@ final class IsToday extends \NagerDateSDK\Client
             200,
             204,
         ],
-        'errors' => [
-            400 => '\\NagerDateSDK\\DTOs\\ValidationProblemDetails',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\NagerDateSDK\\DTOs\\ValidationProblemDetails',

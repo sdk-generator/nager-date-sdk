@@ -63,9 +63,6 @@ final class HolidayStatusTest extends TestCase
 
     private function offset(): ByOffset
     {
-        $path = new ByOffset();
-        $path->isoCode = 'AT-1';
-        $path->offset = 2;
-        return $path;
+        return new ByOffset(isoCode: 'AT-1', offset: 2);
     }
 }

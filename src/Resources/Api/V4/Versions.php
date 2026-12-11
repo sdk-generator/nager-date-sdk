@@ -9,9 +9,6 @@ final class Versions extends \NagerDateSDK\Client
     private const array GET = [
         'method' => 'GET',
         'path' => '/api/v4/Versions',
-        'errors' => [
-            500 => null,
-        ],
         'errorResponses' => [
             500 => [
                 'type' => 'mixed',

@@ -13,9 +13,6 @@ final class Next extends \NagerDateSDK\Client
             200,
             204,
         ],
-        'errors' => [
-            404 => '\\NagerDateSDK\\DTOs\\ProblemDetails',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\NagerDateSDK\\DTOs\\ProblemDetails',
@@ -24,7 +21,7 @@ final class Next extends \NagerDateSDK\Client
         ],
         'responseTypes' => [
             200 => [
-                'type' => '\\NagerDateSDK\\Collections\\Api\\V4\\Holidays\\ByCountryCode\\Next\\Get\\ByCountryCodeNextCollection',
+                'type' => '\\NagerDateSDK\\Collections\\PublicHolidayV4DtoArray',
                 'schemaNullable' => false,
             ],
             204 => [
@@ -39,9 +36,9 @@ final class Next extends \NagerDateSDK\Client
      *
      * The list includes only future holidays relative to the current date and is useful for forecasting, event planning, and applications that provide forward-looking holiday insights.
      */
-    public function get(string $countryCode): ?\NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection
+    public function get(string $countryCode): ?\NagerDateSDK\Collections\PublicHolidayV4DtoArray
     {
-        /** @var ?\NagerDateSDK\Collections\Api\V4\Holidays\ByCountryCode\Next\Get\ByCountryCodeNextCollection $result */
+        /** @var ?\NagerDateSDK\Collections\PublicHolidayV4DtoArray $result */
         $result = $this->executeInputs(self::operation(self::GET), path: ['countryCode' => $countryCode]);
         return $result;
     }

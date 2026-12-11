@@ -31,6 +31,7 @@ final class ValidationProblemDetails extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'detail' => $value === null || is_string($value) ? $this->detail = $value : parent::assignMember($name, $value),
+            'errors' => $value instanceof \stdClass ? $this->errors = new \NagerDateSDK\DTOs\ValidationProblemDetails\ErrorsMap($value) : parent::assignMember($name, $value),
             'instance' => $value === null || is_string($value) ? $this->instance = $value : parent::assignMember($name, $value),
             'status' => $value === null || is_int($value) ? $this->status = $value : parent::assignMember($name, $value),
             'title' => $value === null || is_string($value) ? $this->title = $value : parent::assignMember($name, $value),

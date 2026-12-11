@@ -5,10 +5,23 @@
 | Operation | HTTP | Path | Call |
 | --- | --- | --- | --- |
 | Retrieve the complete list of all supported countries | GET | `/api/v4/Countries/Available` | `Api\V4\Countries\Available::get()` |
-| Retrieves detailed information about a specific country | GET | `/api/v4/Countries/{countryCode}` | `Api\V4\Countries::getByCountryCode()` |
-| Retrieve all upcoming public holidays occurring within the next 365 days for a given count | GET | `/api/v4/Holidays/{countryCode}/Next` | `Api\V4\Holidays\ByCountryCode\Next::get()` |
-| Retrieve the list of all public holidays for the specified year and country | GET | `/api/v4/Holidays/{countryCode}/{year}` | `Api\V4\Holidays\ByCountryCode::getByYear()` |
-| Check whether today is a holiday in a country or subdivision | GET | `/api/v4/IotHolidays/{isoCode}/IsToday/{offset}` | `Api\V4\IotHolidays\ByIsoCode\IsToday::getByOffset()` |
+| Retrieves detailed information about a specific country | GET | `/api/v4/Countries/{countryCode}` | `Api\V4\Countries::getByCountryCode($countryCode)` |
+| Retrieve upcoming public holidays within the next 365 days for a country | GET | `/api/v4/Holidays/{countryCode}/Next` | `Api\V4\Holidays\ByCountryCode\Next::get($countryCode)` |
+| Retrieve the list of all public holidays for the specified year and country | GET | `/api/v4/Holidays/{countryCode}/{year}` | `Api\V4\Holidays\ByCountryCode::getByYear($path)` |
+| Check whether today is a holiday in a country or subdivision | GET | `/api/v4/IotHolidays/{isoCode}/IsToday/{offset}` | `Api\V4\IotHolidays\ByIsoCode\IsToday::getByOffset($path)` |
 | Retrieve the current version information of the Nager.Date library | GET | `/api/v4/Versions` | `Api\V4\Versions::get()` |
 
-`getByOffset()` returns `void`. To distinguish the two empty responses, call it on a `Resources\Api\V4\IotHolidays\ByIsoCode\IsToday` instance and read `$resource->lastResponse()?->status`. HTTP `200` means today is a holiday and `204` means it is a regular day.
+Use `new ByYear(countryCode: 'ES', year: 2026)` for the holiday list as shown in the [quick start](../README.md#quick-start).
+
+`getByOffset()` returns `void`. Read the status on the resource after calling it. HTTP `200` reports a holiday and `204` reports a regular day.
+
+```php
+use NagerDateSDK\Client;
+use NagerDateSDK\Configuration;
+use NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset;
+use NagerDateSDK\Resources\Api\V4\IotHolidays\ByIsoCode\IsToday;
+
+$resource = Client::connect(new Configuration())->resource(IsToday::class);
+$resource->getByOffset(new ByOffset(isoCode: 'AT-1', offset: 2));
+$status = $resource->lastResponse()?->status;
+```
