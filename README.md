@@ -11,6 +11,10 @@ Public holidays by country and year, the next holidays of a country, country inf
 
 > Unofficial. Not affiliated with, endorsed by or supported by Nager Software Solutions. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+See the [Runtime 4 holiday status check](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
+
 ## Why this SDK
 
 - Free Community API without a key: install and call.

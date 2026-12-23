@@ -1,5 +1,33 @@
 # Nager.Date SDK for PHP: operations
 
+## Runtime 4 preview
+
+The IoT holiday check returns `void`. Both success responses have empty bodies. HTTP 200 means today is a holiday and HTTP 204 means it is a regular day. Observe the status on the connector used for this call.
+
+```php
+use \NagerDateSDK\Api\ApiV4IotHolidaysIsTodayApi as IsToday;
+use \NagerDateSDK\Path\IsoCodeOffsetPath;
+use \SDKClient\Hooks;
+use \SDKRuntime\Connector;
+
+$status = null;
+$connector = new Connector(
+    IsToday::SERVERS[0]['url'],
+    http_errors: true,
+    hooks: new Hooks(afterResponse: static function (int $code) use (&$status): void {
+        $status = $code;
+    }),
+);
+
+$path = new IsoCodeOffsetPath(['isoCode' => 'AT-1', 'offset' => 2]);
+IsToday::getByIsoCodeAndOffset($path, $connector);
+$isHoliday = $status === 200;
+```
+
+See the [generated API classes](../src/Api) and [offline tests](../Tests/HolidayStatusTest.php).
+
+## Runtime 3 operations for 0.4.0
+
 6 operations. Each is a static method of a facade class (`NagerDateSDK\...`); configure the SDK once with `NagerDateAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Operation | HTTP | Path | Call |

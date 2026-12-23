@@ -4,65 +4,64 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use NagerDateSDK\Client;
-use NagerDateSDK\Configuration;
-use NagerDateSDK\DTOs\ValidationProblemDetails;
-use NagerDateSDK\PathParams\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset;
-use NagerDateSDK\Resources\Api\V4\IotHolidays\ByIsoCode\IsToday;
-use PHPUnit\Framework\TestCase;
-use SDKGenerator\Runtime\ApiException;
-use SDKGenerator\Runtime\Transport\HttpResponse;
-use SDKGenerator\Runtime\Transport\TransportInterface;
+use \GuzzleHttp\Psr7\Response;
+use \NagerDateSDK\Api\ApiV4IotHolidaysIsTodayApi as IsToday;
+use \NagerDateSDK\DTO\ValidationProblemDetails;
+use \NagerDateSDK\Path\IsoCodeOffsetPath;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Hooks;
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\{ApiException, Connector};
 
 final class HolidayStatusTest extends TestCase
 {
     public function testTheEmptySuccessResponsesPreserveTheHttpStatus(): void
     {
-        foreach ([200, 204] as $status) {
-            $resource = $this->resource(new HttpResponse($status, ''));
+        $statuses = [];
+        $hooks = new Hooks(afterResponse: static function (int $status) use (&$statuses): void {
+            $statuses[] = $status;
+        });
 
-            $resource->getByOffset($this->offset());
+        $this->isToday(new Response(200), $hooks);
+        $this->isToday(new Response(204), $hooks);
 
-            self::assertSame($status, $resource->lastResponse()?->status);
-        }
+        self::assertSame([200, 204], $statuses);
     }
 
     public function testTheValidationErrorRemainsTyped(): void
     {
-        $resource = $this->resource(new HttpResponse(
+        $response = new Response(
             400,
-            '{"title":"Invalid input","errors":{"offset":["Invalid offset"]}}',
             ['Content-Type' => 'application/json'],
-        ));
+            '{"title":"Invalid input","errors":{"offset":["Invalid offset"]}}',
+        );
 
         try {
-            $resource->getByOffset($this->offset());
+            $this->isToday($response);
             self::fail('Expected an HTTP validation error');
         } catch (ApiException $error) {
-            self::assertSame(400, $error->response->status);
+            self::assertSame(400, $error->response->getStatusCode());
             self::assertInstanceOf(ValidationProblemDetails::class, $error->error);
+            self::assertSame('Invalid offset', $error->error->errors['offset'][0]);
         }
     }
 
-    private function resource(HttpResponse $response): IsToday
+    private function isToday(Response $response, ?Hooks $hooks = null): void
     {
-        $configuration = new Configuration();
-        $configuration->transport = new class($response) implements TransportInterface {
-            public function __construct(private HttpResponse $response) {}
+        $transport = $this->createMock(Transport::class);
+        $transport->expects(self::once())->method('send')->willReturnCallback(
+            static function (RequestInterface $request) use ($response): Response {
+                self::assertSame('GET', $request->getMethod());
+                self::assertSame('https://date.nager.at/api/v4/IotHolidays/AT-1/IsToday/2', (string) $request->getUri());
+                self::assertSame('', (string) $request->getBody());
+                return $response;
+            },
+        );
 
-            public function send(string $method, string $url, array $headers, ?string $body): HttpResponse
-            {
-                TestCase::assertSame('GET', $method);
-                TestCase::assertSame('https://date.nager.at/api/v4/IotHolidays/AT-1/IsToday/2', $url);
-                TestCase::assertNull($body);
-                return $this->response;
-            }
-        };
-        return Client::connect($configuration)->resource(IsToday::class);
-    }
-
-    private function offset(): ByOffset
-    {
-        return new ByOffset(isoCode: 'AT-1', offset: 2);
+        IsToday::getByIsoCodeAndOffset(
+            new IsoCodeOffsetPath(['isoCode' => 'AT-1', 'offset' => 2]),
+            new Connector(IsToday::SERVERS[0]['url'], http_errors: true, transport: $transport, hooks: $hooks),
+        );
     }
 }

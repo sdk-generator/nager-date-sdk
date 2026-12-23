@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Pass `IsoCodeOffsetPath` to `getByIsoCodeAndOffset()` and read the empty response status with `Hooks::afterResponse`. HTTP 400 still carries a typed `ValidationProblemDetails`. See the [Runtime 4 holiday status check](docs/OPERATIONS.md#runtime-4-preview).
+
 ## [0.4.0]
 
 Regenerated the six Community API operations with sdk-generator 4.0.0. Requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`.
