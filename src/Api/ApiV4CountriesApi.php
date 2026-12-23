@@ -5,7 +5,7 @@ namespace NagerDateSDK\Api;
 
 use \UnexpectedValueException;
 use \NagerDateSDK\NagerDateSDK;
-use \NagerDateSDK\DTO\{CountryInfoWithBordersDto, ProblemDetails};
+use \NagerDateSDK\DTOs\{CountryInfoWithBordersDto, ProblemDetails};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;

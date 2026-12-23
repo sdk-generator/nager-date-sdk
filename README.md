@@ -13,6 +13,8 @@ Public holidays by country and year, the next holidays of a country, country inf
 
 ## Runtime 4 preview
 
+Import [`CountryInfoDto`](docs/OPERATIONS.md#dto-imports) from `NagerDateSDK\DTOs`.
+
 See the [Runtime 4 holiday status check](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
 
 ## Why this SDK

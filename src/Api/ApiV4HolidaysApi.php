@@ -6,7 +6,7 @@ namespace NagerDateSDK\Api;
 use \UnexpectedValueException;
 use \NagerDateSDK\NagerDateSDK;
 use \NagerDateSDK\Collections\GetApiV4HolidaysByCountryCodeByYearResponse200;
-use \NagerDateSDK\DTO\ProblemDetails;
+use \NagerDateSDK\DTOs\ProblemDetails;
 use \NagerDateSDK\Path\CountryCodeYearPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

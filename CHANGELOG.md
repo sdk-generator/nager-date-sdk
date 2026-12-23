@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Pass `IsoCodeOffsetPath` to `getByIsoCodeAndOffset()` and read the empty response status with `Hooks::afterResponse`. HTTP 400 still carries a typed `ValidationProblemDetails`. See the [Runtime 4 holiday status check](docs/OPERATIONS.md#runtime-4-preview).
 
 ## [0.4.0]

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace NagerDateSDK\DTO;
+namespace NagerDateSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;

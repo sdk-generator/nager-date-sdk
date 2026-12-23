@@ -1,5 +1,13 @@
 # Nager.Date SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`CountryInfoDto`](../src/DTOs/CountryInfoDto.php) in this SDK.
+
+```php
+use \NagerDateSDK\DTOs\CountryInfoDto;
+```
+
 ## Runtime 4 preview
 
 The IoT holiday check returns `void`. Both success responses have empty bodies. HTTP 200 means today is a holiday and HTTP 204 means it is a regular day. Observe the status on the connector used for this call.

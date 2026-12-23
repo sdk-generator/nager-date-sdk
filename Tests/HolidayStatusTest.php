@@ -6,7 +6,7 @@ namespace SdkTests;
 
 use \GuzzleHttp\Psr7\Response;
 use \NagerDateSDK\Api\ApiV4IotHolidaysIsTodayApi as IsToday;
-use \NagerDateSDK\DTO\ValidationProblemDetails;
+use \NagerDateSDK\DTOs\ValidationProblemDetails;
 use \NagerDateSDK\Path\IsoCodeOffsetPath;
 use \PHPUnit\Framework\TestCase;
 use \Psr\Http\Message\RequestInterface;

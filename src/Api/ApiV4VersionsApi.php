@@ -5,7 +5,7 @@ namespace NagerDateSDK\Api;
 
 use \UnexpectedValueException;
 use \NagerDateSDK\NagerDateSDK;
-use \NagerDateSDK\DTO\VersionInfoDto;
+use \NagerDateSDK\DTOs\VersionInfoDto;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 

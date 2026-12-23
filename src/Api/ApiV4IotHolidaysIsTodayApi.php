@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NagerDateSDK\Api;
 
 use \NagerDateSDK\NagerDateSDK;
-use \NagerDateSDK\DTO\ValidationProblemDetails;
+use \NagerDateSDK\DTOs\ValidationProblemDetails;
 use \NagerDateSDK\Path\IsoCodeOffsetPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

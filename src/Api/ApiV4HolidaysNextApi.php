@@ -5,7 +5,7 @@ namespace NagerDateSDK\Api;
 
 use \NagerDateSDK\NagerDateSDK;
 use \NagerDateSDK\Collections\GetApiV4HolidaysByCountryCodeNextResponse200;
-use \NagerDateSDK\DTO\ProblemDetails;
+use \NagerDateSDK\DTOs\ProblemDetails;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;

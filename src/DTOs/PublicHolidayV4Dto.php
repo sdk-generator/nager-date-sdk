@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace NagerDateSDK\DTO;
+namespace NagerDateSDK\DTOs;
 
 use \NagerDateSDK\Collections\{PublicHolidayV4DtoHolidayTypes, Strings};
 use \SDKRuntime\Attributes\Required;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NagerDateSDK\Collections;
 
-use \NagerDateSDK\DTO\PublicHolidayV4Dto;
+use \NagerDateSDK\DTOs\PublicHolidayV4Dto;
 use \TypedArray\TypedCollection;
 
 final class GetApiV4HolidaysByCountryCodeNextResponse200 extends TypedCollection

@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace NagerDateSDK\DTO;
+namespace NagerDateSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
-final class VersionInfoDto extends DTO
+final class CountryV4Dto extends DTO
 {
     #[Required]
-    public string $name;
+    public string $countryCode;
 
     #[Required]
-    public string $version;
+    public string $name;
 }
