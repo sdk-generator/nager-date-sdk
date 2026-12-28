@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace NagerDateSDK\Api;
+namespace NagerDateSDK\Api\Api\V4;
 
 use \UnexpectedValueException;
 use \NagerDateSDK\NagerDateSDK;
@@ -10,7 +10,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 
-final class ApiV4CountriesApi extends NagerDateSDK
+final class CountriesApi extends NagerDateSDK
 {
     public static function getByCountryCode(
         string $countryCode,

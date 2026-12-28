@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SdkTests;
 
 use \GuzzleHttp\Psr7\Response;
-use \NagerDateSDK\Api\ApiV4IotHolidaysIsTodayApi as IsToday;
+use \NagerDateSDK\Api\Api\V4\IotHolidays\ByIsoCode\IsTodayApi as IsToday;
 use \NagerDateSDK\DTOs\ValidationProblemDetails;
-use \NagerDateSDK\Path\IsoCodeOffsetPath;
+use \NagerDateSDK\Path\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset as HolidayPath;
 use \PHPUnit\Framework\TestCase;
 use \Psr\Http\Message\RequestInterface;
 use \SDKClient\Hooks;
@@ -60,7 +60,7 @@ final class HolidayStatusTest extends TestCase
         );
 
         IsToday::getByIsoCodeAndOffset(
-            new IsoCodeOffsetPath(['isoCode' => 'AT-1', 'offset' => 2]),
+            new HolidayPath(['isoCode' => 'AT-1', 'offset' => 2]),
             new Connector(IsToday::SERVERS[0]['url'], http_errors: true, transport: $transport, hooks: $hooks),
         );
     }

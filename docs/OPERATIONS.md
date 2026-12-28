@@ -13,8 +13,8 @@ use \NagerDateSDK\DTOs\CountryInfoDto;
 The IoT holiday check returns `void`. Both success responses have empty bodies. HTTP 200 means today is a holiday and HTTP 204 means it is a regular day. Observe the status on the connector used for this call.
 
 ```php
-use \NagerDateSDK\Api\ApiV4IotHolidaysIsTodayApi as IsToday;
-use \NagerDateSDK\Path\IsoCodeOffsetPath;
+use \NagerDateSDK\Api\Api\V4\IotHolidays\ByIsoCode\IsTodayApi as IsToday;
+use \NagerDateSDK\Path\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset as HolidayPath;
 use \SDKClient\Hooks;
 use \SDKRuntime\Connector;
 
@@ -27,7 +27,7 @@ $connector = new Connector(
     }),
 );
 
-$path = new IsoCodeOffsetPath(['isoCode' => 'AT-1', 'offset' => 2]);
+$path = new HolidayPath(['isoCode' => 'AT-1', 'offset' => 2]);
 IsToday::getByIsoCodeAndOffset($path, $connector);
 $isHoliday = $status === 200;
 ```

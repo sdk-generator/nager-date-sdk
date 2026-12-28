@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace NagerDateSDK\DTOs;
 
-use \NagerDateSDK\Collections\CountryInfoWithBordersDtoBorders;
+use \NagerDateSDK\Collections\CountryInfoDtoArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class CountryInfoWithBordersDto extends DTO
 {
-    public ?CountryInfoWithBordersDtoBorders $borders;
+    public ?CountryInfoDtoArray $borders;
 
     #[Required]
     public string $commonName;

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace NagerDateSDK\Api;
+namespace NagerDateSDK\Api\Api\V4;
 
 use \UnexpectedValueException;
 use \NagerDateSDK\NagerDateSDK;
@@ -9,7 +9,7 @@ use \NagerDateSDK\DTOs\VersionInfoDto;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
-final class ApiV4VersionsApi extends NagerDateSDK
+final class VersionsApi extends NagerDateSDK
 {
     public static function get(
         ?Connector $connector = null,

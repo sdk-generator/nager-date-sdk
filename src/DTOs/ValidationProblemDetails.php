@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NagerDateSDK\DTOs;
 
-use \NagerDateSDK\Collections\ValidationProblemDetailsErrors;
+use \NagerDateSDK\Collections\ValidationProblemDetails\Errors;
 use \SDKRuntime\Attributes\{Format, NullableField};
 use \SDKRuntime\Models\DTO;
 
@@ -11,7 +11,7 @@ final class ValidationProblemDetails extends DTO
 {
     public ?string $detail;
 
-    public ValidationProblemDetailsErrors $errors;
+    public Errors $errors;
 
     public ?string $instance;
 

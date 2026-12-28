@@ -6,7 +6,7 @@ namespace NagerDateSDK\Collections;
 use \NagerDateSDK\DTOs\PublicHolidayV4Dto;
 use \TypedArray\TypedCollection;
 
-final class GetApiV4HolidaysByCountryCodeNextResponse200 extends TypedCollection
+final class PublicHolidayV4DtoArray extends TypedCollection
 {
     protected PublicHolidayV4Dto $type;
 }

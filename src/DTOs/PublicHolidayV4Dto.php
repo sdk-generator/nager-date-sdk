@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace NagerDateSDK\DTOs;
 
-use \NagerDateSDK\Collections\{PublicHolidayV4DtoHolidayTypes, Strings};
+use \NagerDateSDK\Collections\Strings;
+use \NagerDateSDK\Collections\PublicHolidayV4Dto\HolidayTypes;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +17,7 @@ final class PublicHolidayV4Dto extends DTO
     public string $date;
 
     #[Required]
-    public PublicHolidayV4DtoHolidayTypes $holidayTypes;
+    public HolidayTypes $holidayTypes;
 
     #[Required]
     public string $name;

@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace NagerDateSDK\Api;
+namespace NagerDateSDK\Api\Api\V4\IotHolidays\ByIsoCode;
 
 use \NagerDateSDK\NagerDateSDK;
 use \NagerDateSDK\DTOs\ValidationProblemDetails;
-use \NagerDateSDK\Path\IsoCodeOffsetPath;
+use \NagerDateSDK\Path\Api\V4\IotHolidays\ByIsoCode\IsToday\ByOffset;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
-final class ApiV4IotHolidaysIsTodayApi extends NagerDateSDK
+final class IsTodayApi extends NagerDateSDK
 {
     public static function getByIsoCodeAndOffset(
-        IsoCodeOffsetPath $path,
+        ByOffset $path,
         ?Connector $connector = null,
     ): void {
         self::call(

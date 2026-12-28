@@ -6,7 +6,7 @@ namespace NagerDateSDK\Collections;
 use \NagerDateSDK\DTOs\CountryInfoDto;
 use \TypedArray\TypedCollection;
 
-final class CountryInfoWithBordersDtoBorders extends TypedCollection
+final class CountryInfoDtoArray extends TypedCollection
 {
     protected CountryInfoDto $type;
 }

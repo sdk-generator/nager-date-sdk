@@ -1,29 +1,29 @@
 <?php
 declare(strict_types=1);
 
-namespace NagerDateSDK\Api;
+namespace NagerDateSDK\Api\Api\V4\Holidays;
 
 use \UnexpectedValueException;
 use \NagerDateSDK\NagerDateSDK;
-use \NagerDateSDK\Collections\GetApiV4HolidaysByCountryCodeByYearResponse200;
+use \NagerDateSDK\Collections\PublicHolidayV4DtoArray;
 use \NagerDateSDK\DTOs\ProblemDetails;
-use \NagerDateSDK\Path\CountryCodeYearPath;
+use \NagerDateSDK\Path\Api\V4\Holidays\ByCountryCode\ByYear;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
-final class ApiV4HolidaysApi extends NagerDateSDK
+final class ByCountryCodeApi extends NagerDateSDK
 {
     public static function getByCountryCodeAndYear(
-        CountryCodeYearPath $path,
+        ByYear $path,
         ?Connector $connector = null,
-    ): GetApiV4HolidaysByCountryCodeByYearResponse200 {
-        /** @var GetApiV4HolidaysByCountryCodeByYearResponse200 $result */
+    ): PublicHolidayV4DtoArray {
+        /** @var PublicHolidayV4DtoArray $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/api/v4/Holidays/{countryCode}/{year}',
             path: $path,
             auth: [],
-            responses: [200 => GetApiV4HolidaysByCountryCodeByYearResponse200::class, 400 => ProblemDetails::class, 404 => ProblemDetails::class],
+            responses: [200 => PublicHolidayV4DtoArray::class, 400 => ProblemDetails::class, 404 => ProblemDetails::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
