@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## [0.5.0] — 2026-12-28
 
-- Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
-- Pass `IsoCodeOffsetPath` to `getByIsoCodeAndOffset()` and read the empty response status with `Hooks::afterResponse`. HTTP 400 still carries a typed `ValidationProblemDetails`. See the [Runtime 4 holiday status check](docs/OPERATIONS.md#runtime-4-preview).
+- **Breaking change.** Regenerate [all 6 operations](docs/OPERATIONS.md#operation-index) with SDK Generator 6.0.0. This release requires SDK Runtime 5, SDK Client 0.2 and Typed Array 2.
+- Replace the previous configuration with `SDKRuntime\Connector` and import resources from `NagerDateSDK\Api`. See the [quick start](README.md#quick-start) and [upgrade notes](README.md#upgrading-from-040).
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports). Named types follow the schema and inline types follow the route.
+- Pass `HolidayPath` to `getByIsoCodeAndOffset()` and read the empty response status with `Hooks::afterResponse`. HTTP 400 still carries a typed `ValidationProblemDetails`. See the [Runtime 5 holiday status check](docs/OPERATIONS.md#operation-example).
 
 ## [0.4.0]
 
