@@ -11,8 +11,8 @@
 
 ## Requirements
 
-- Generate `src/` with `sdk-generator 4.0.0`. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` (namespace `SDKGenerator\Runtime`) and `sdk-generator/typed-array ^1.5.0`. Confirm that these versions are available from Packagist before publishing the SDK.
-- The live calls of the quick start are repeatable without credentials; record any new check in `CHANGELOG.md`.
+- Generate `src/` with [SDK Generator 6.0.0](https://github.com/sdk-generator/sdk-generator/tree/v6.0.0) from the pinned contract. Confirm that `sdk-generator/sdk-runtime ^5.0`, `sdk-generator/sdk-client ^0.2.0` and `sdk-generator/typed-array ^2.0` are available from Packagist.
+- Check the quick start with a simulated HTTP response. Record live checks separately when available.
 
 ## Regenerating
 
@@ -21,7 +21,7 @@ Run this from the SDK repository. The generated source replaces the previous sou
 ```bash
 generator=$(mktemp -d)
 output=$(mktemp -d)
-git clone --branch v4.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator "$generator"
+git clone --branch v6.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator "$generator"
 composer --working-dir="$generator" install
 php "$generator/bin/generate-sdk.php" contract/nager-date.json "$output" NagerDateSDK sdk-generator/nager-date-sdk
 rsync -a --delete "$output/src/" src/
